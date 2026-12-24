@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baker's Orders — POGI</title>
+<meta name="description" content="POGI baker's order collection: every pickup order, confirmation email status and baking status.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F3EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231C1917'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%23F7F3EC' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="POGI storefront">POGI</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Storefront</a>
+    </nav>
+    <a class="btn btn-sm" href="admin.html" aria-current="page">Baker's Orders</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="admin-hero">
+    <p class="eyebrow">Baker's dashboard</p>
+    <h1>Order collection</h1>
+    <p>Every storefront order lands here, with the confirmation template marked as queued and sent.</p>
+  </section>
+
+  <section class="stats" aria-label="Order statistics">
+    <div class="stat"><span>Orders</span><b id="s-all">0</b></div>
+    <div class="stat"><span>New</span><b id="s-new">0</b></div>
+    <div class="stat"><span>Baking</span><b id="s-baking">0</b></div>
+    <div class="stat"><span>Ready</span><b id="s-ready">0</b></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filter orders">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="New" aria-pressed="false">New</button>
+      <button class="chip" type="button" data-filter="Baking" aria-pressed="false">Baking</button>
+      <button class="chip" type="button" data-filter="Ready for Pickup" aria-pressed="false">Ready for Pickup</button>
+    </div>
+    <div style="font-size:13px;color:var(--muted)">Saved in this browser · template backend</div>
+  </div>
+
+  <section class="orders" id="orders" aria-live="polite"></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="logo" href="index.html">POGI</a>
+    <span>Baker's Orders · Ravnsborggade 12, 2200 København N</span>
+    <div class="foot-links"><a href="index.html">Back to storefront</a></div>
+  </div>
+</footer>
+
+<script src="store.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
